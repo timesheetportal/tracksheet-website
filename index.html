@@ -14,8 +14,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE business, confident: a railway supplier, not a start-up toy
-   IDEA a station: departure board, line diagram, signage navy, platform-edge amber
-   PICTURE a live departure board in the hero that "arrives" a member of staff's week
+   IDEA the product itself: the real portal on a phone, line diagram, signage navy, platform-edge amber
+   PICTURE a phone showing the staff portal with a week of shifts, and the finished timesheet further down
    COLOUR signage navy ground for the big bands, white pages, amber for what matters, signal green for go
    TYPE Inter Tight 800 display + Inter text, JetBrains Mono on the board
    LAYOUT laptop: navy hero, headline left and board right, video lapping the hero edge; phone: headline, board, buttons, video */
@@ -78,26 +78,34 @@ h1,h2,h3{font-family:var(--display);color:var(--signage);letter-spacing:-.025em;
 .hero .lead{font-size:clamp(1.1rem,1.6vw,1.25rem);max-width:52ch;margin:0 0 32px;color:#c9d6e2}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
 
-/* departure board */
-.board{background:var(--board);color:var(--amber);border-radius:10px;padding:clamp(16px,2.4vw,26px);font-family:var(--mono);font-size:clamp(.8rem,1.25vw,.98rem);letter-spacing:.04em;text-transform:uppercase;border:1px solid #1d3550;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 0 0 6px #0a1a2b}
-.board-head{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid rgba(255,185,56,.35);color:#fff;font-weight:700}
-.board-head .clock{color:var(--amber)}
-.rows{list-style:none;margin:0;padding:0}
-.rows li{display:grid;grid-template-columns:3.2em 3.6em minmax(0,1fr) 4.2em 1.4em;gap:0 12px;padding:11px 0;border-bottom:1px solid rgba(255,185,56,.14);animation:flick .7s both;white-space:nowrap}
-.rows li span:nth-child(3){overflow:hidden;text-overflow:ellipsis}
-.rows .hrs{text-align:right}
-.rows .ok{color:var(--clear);text-align:right}
-.rows li.off{color:rgba(255,185,56,.45)}
-.rows li:nth-child(1){animation-delay:.3s}
-.rows li:nth-child(2){animation-delay:.7s}
-.rows li:nth-child(3){animation-delay:1.1s}
-.rows li:nth-child(4){animation-delay:1.5s}
-.rows li:nth-child(5){animation-delay:1.9s}
-.board-foot{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:var(--clear);font-weight:700;animation:flick .7s 2.4s both}
-.board-foot .blink{animation:blink 1.4s 3.2s infinite steps(1)}
-@keyframes flick{0%{opacity:0}20%{opacity:1}32%{opacity:.25}48%{opacity:1}60%{opacity:.6}100%{opacity:1}}
-@keyframes blink{50%{opacity:.2}}
-.board-cap{margin:12px 0 0;font-size:.85rem;color:#8ea3b6}
+/* hero phone: the real staff portal */
+.phone-zone{position:relative;display:flex;justify-content:center;padding:10px 0}
+.phone{width:min(320px,100%);background:#0f1f33;border-radius:44px;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 2px #2a405a}
+.screen{background:#f4f2ee;border-radius:34px;overflow:hidden;color:var(--text);font-size:.8rem;line-height:1.35}
+.notch{height:26px;display:flex;justify-content:center;align-items:center;background:#0b2a4a}
+.notch i{width:84px;height:18px;border-radius:12px;background:#0f1f33}
+.p-banner{background:#0b2a4a;color:#fff;font-size:.66rem;text-align:center;padding:2px 10px 6px}
+.p-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 10px;border-bottom:2px solid #0b2a4a;margin:0 12px}
+.p-logo{font:800 1.05rem var(--sans);letter-spacing:-.01em;color:#0b2a4a;line-height:1.1}
+.p-logo b{color:#1f5592}
+.p-logo small{display:block;font:400 .66rem var(--sans);color:#556673;letter-spacing:0}
+.p-tabs{display:flex;gap:4px}
+.p-tabs span{font-size:.66rem;font-weight:700;padding:4px 7px;border-radius:5px;border:1px solid #cfd6dc;background:#fff;color:#0b2a4a}
+.p-tabs span:first-child{background:#0b2a4a;color:#fff;border-color:#0b2a4a}
+.p-card{background:#fff;border:1px solid #e3e0da;border-radius:10px;margin:10px 12px;padding:10px 12px}
+.p-card h4{margin:0 0 6px;font:700 .9rem var(--sans);color:#0b2a4a;display:flex;align-items:center;gap:6px}
+.p-card h4 span{font-size:.66rem;font-weight:600;color:#3a4b5b;background:#f4f2ee;border:1px solid #e3e0da;border-radius:99px;padding:0 7px}
+.p-who{display:flex;justify-content:space-between;color:#556673;font-size:.72rem}
+.p-who strong{color:#0b2a4a;font-size:.82rem}
+.p-shift{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:2px 8px;padding:7px 0;border-top:1px solid #eee;align-items:center}
+.p-shift b{color:#0b2a4a}
+.p-shift .loc{color:#556673;font-size:.7rem;grid-column:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-shift .t{font-variant-numeric:tabular-nums;white-space:nowrap}
+.p-shift .h{grid-row:1/3;grid-column:3;font-weight:700;color:#1b7f4a;white-space:nowrap}
+.p-total{display:flex;justify-content:space-between;border-top:2px solid #0b2a4a;padding-top:7px;margin-top:2px;font-weight:700;color:#0b2a4a}
+.p-btn{display:block;margin:0 12px 8px;text-align:center;padding:10px;border-radius:7px;background:#0f2a4f;color:#fff;font-weight:700;font-size:.78rem}
+.p-btn.alt{background:#1f5592;margin-bottom:18px}
+.board-cap{margin:12px 0 0;font-size:.85rem;color:#8ea3b6;text-align:center}
 
 /* demo video, lapping the hero edge */
 .demo-wrap{margin-top:calc(-1 * clamp(100px,13vw,180px));position:relative;z-index:2}
@@ -169,32 +177,32 @@ h2{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.08;margin:0 0 16px;font-we
   .stops li:not(:last-child)::after{top:44px;bottom:0;left:18px;right:auto;width:8px;height:auto;border-block:0;border-inline:2px solid var(--amber-d)}
 }
 
-/* payroll: list beside the timesheet it produces */
+/* payroll: what it gets, then the timesheet itself */
 .payroll{background:var(--mist)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px;align-items:center}
-.list{margin:28px 0 0}
-.list div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 14px;border-top:1px solid var(--rule);padding:18px 0}
-.list div:last-child{border-bottom:1px solid var(--rule)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 72px;align-items:start}
+.list{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.list div{display:grid;grid-template-columns:28px minmax(0,1fr);align-content:start;gap:4px 14px;border-top:1px solid var(--rule);padding:18px 0}
 .list dt{font-weight:700;color:var(--signage);grid-column:2}
 .list dd{margin:0;grid-column:2;color:#3a4b5b}
 .list svg{grid-row:1/3;margin-top:2px}
-.sheet{background:#fff;border-radius:6px;padding:clamp(20px,3vw,32px);box-shadow:0 1px 0 var(--rule),0 30px 60px -30px rgba(11,42,74,.35);font-size:.9rem;position:relative;transform:rotate(1deg);transition:transform .3s}
-.sheet:hover{transform:rotate(0)}
-.sheet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:14px;border-bottom:3px solid var(--signage)}
-.sheet-top strong{display:block;font:800 1.2rem var(--display);color:var(--signage);letter-spacing:-.01em}
-.sheet-top span{color:var(--ballast)}
-.sheet .scroll{overflow-x:auto}
-.sheet table{width:100%;border-collapse:collapse;margin:10px 0 0;font-variant-numeric:tabular-nums}
-.sheet th{text-align:left;font-weight:600;color:var(--ballast);padding:8px 6px;border-bottom:1px solid var(--rule)}
-.sheet td{padding:9px 6px;border-bottom:1px solid var(--mist);white-space:nowrap}
-.sheet .r{text-align:right}
-.sheet tfoot td{border:0;font-weight:700;color:var(--signage);padding-top:12px}
-.sheet-sign{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:18px}
-.sheet-sign .line{flex:1;border-bottom:1px solid var(--ballast);height:44px;position:relative}
-.sheet-sign .line svg{position:absolute;left:4px;bottom:2px}
-.stamp{border:3px solid var(--signal);color:var(--signal);font:800 .85rem var(--display);letter-spacing:.04em;padding:6px 10px;border-radius:6px;transform:rotate(-8deg);white-space:nowrap}
-.sheet-cap{margin:18px 0 0;font-size:.85rem;color:var(--ballast);text-align:center}
-@media (max-width:900px){.split{grid-template-columns:1fr}.sheet{transform:none}}
+.sheet-wrap{margin-top:clamp(36px,5vw,56px);overflow-x:auto;padding:4px 4px 24px}
+.ts{min-width:760px;max-width:1080px;margin:0 auto;background:#fff;box-shadow:0 1px 0 var(--rule),0 30px 60px -30px rgba(11,42,74,.4);font-family:Arial,Helvetica,sans-serif;color:#111}
+.ts table{width:100%;border-collapse:collapse;table-layout:fixed}
+.ts td,.ts th{border:1px solid #3b3b3b;padding:4px 7px;vertical-align:middle}
+.ts .logo{font:800 clamp(1.6rem,3vw,2.3rem) Arial,Helvetica,sans-serif;color:#1d2f4f;text-align:center;padding:14px 8px;border-width:2px}
+.ts .lab{font-size:.78rem;font-weight:700;color:#333}
+.ts .val{font-weight:700;font-size:.95rem}
+.ts .gap td{height:6px;padding:0}
+.ts th{font-size:.7rem;font-weight:700;color:#333;padding:3px 4px}
+.ts tbody.days td{height:62px;font-size:.95rem;white-space:nowrap}
+.ts tbody.days td:first-child{font-size:.72rem;font-weight:700;color:#333;text-align:center;white-space:normal}
+.ts td.cli{font-size:.8rem}
+.ts tbody.days td.loc{font-size:.8rem;white-space:normal;line-height:1.3}
+.ts .sig td{height:92px;vertical-align:middle}
+.ts .sig span.lab{display:flex;align-items:center;gap:24px}
+.sheet-cap{margin:4px 0 0;font-size:.85rem;color:var(--ballast);text-align:center}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+@media (max-width:600px){.list{grid-template-columns:1fr}}
 
 /* the one thing we want noticed */
 .feature{background:var(--amber);color:var(--deep)}
@@ -233,17 +241,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 
 footer .brand{font-size:1.1rem}
 footer p{margin:0 0 6px;max-width:70ch}
 
-@media (max-width:980px){.hero-grid{grid-template-columns:1fr}.board{max-width:620px}}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
 @media (max-width:720px){.bar nav a.link{display:none}}
 @media (max-width:520px){
-  .rows li{grid-template-columns:2.8em 3.3em minmax(0,1fr) 3.6em;gap:0 8px}
-  .rows .ok{display:none}
-}
+  }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}
-  .rows li,.board-foot,.board-foot .blink{animation:none}
-}
+  }
 </style>
 </head>
 <body>
@@ -278,18 +283,33 @@ footer p{margin:0 0 6px;max-width:70ch}
       </div>
 
       <div>
-        <div class="board" role="img" aria-label="Departure-board style display of one person's week: four shifts totalling 36 hours, ready to sign">
-          <div class="board-head"><span>Week ending Sun 13 Dec</span><span class="clock">J. Patel</span></div>
-          <ul class="rows">
-            <li><span>Mon</span><span>06:00</span><span>Reading Depot</span><span class="hrs">8.0h</span><span class="ok">✓</span></li>
-            <li><span>Tue</span><span>06:00</span><span>Reading Depot</span><span class="hrs">8.0h</span><span class="ok">✓</span></li>
-            <li><span>Wed</span><span>22:00</span><span>Didcot Parkway</span><span class="hrs">10.0h</span><span class="ok">✓</span></li>
-            <li><span>Thu</span><span>22:00</span><span>Didcot Parkway</span><span class="hrs">10.0h</span><span class="ok">✓</span></li>
-            <li class="off"><span>Fri</span><span>--:--</span><span>Rest day</span><span class="hrs">-</span><span class="ok"></span></li>
-          </ul>
-          <div class="board-foot"><span>Total 36.0h</span><span class="blink">Ready to sign</span></div>
+        <div class="phone-zone">
+          <div class="phone" role="img" aria-label="The TrackSheet staff portal on a phone: Clive Rosemary's week 25 with four shifts filled in from the roster, 38 hours in total">
+            <div class="screen">
+              <div class="notch"><i></i></div>
+              <div class="p-banner">TrackSheet demo. Every name here is fictional.</div>
+              <div class="p-head">
+                <div class="p-logo"><b>DEMO</b> RAIL CO<small>Timesheet portal</small></div>
+                <div class="p-tabs"><span>Staff</span><span>Admin</span></div>
+              </div>
+              <div class="p-card">
+                <div class="p-who"><span>Rail week 25</span><span>w/e 25/09/2026</span></div>
+                <div class="p-who"><strong>Clive Rosemary</strong></div>
+              </div>
+              <div class="p-card">
+                <h4>Your shifts <span>4 found</span></h4>
+                <div class="p-shift"><b>Sat</b><span class="t">21:00 to 09:00 · AP</span><span class="loc">Paddington, W2 1HB</span><span class="h">12h</span></div>
+                <div class="p-shift"><b>Sun</b><span class="t">20:00 to 06:00 · AP</span><span class="loc">Slough, SL1 1XW</span><span class="h">10h</span></div>
+                <div class="p-shift"><b>Mon</b><span class="t">21:30 to 05:30 · AP</span><span class="loc">Old Oak Common, NW10 6UA</span><span class="h">8h</span></div>
+                <div class="p-shift"><b>Tue</b><span class="t">21:30 to 05:30 · AP</span><span class="loc">Old Oak Common, NW10 6UA</span><span class="h">8h</span></div>
+                <div class="p-total"><span>Total</span><span>38h</span></div>
+              </div>
+              <span class="p-btn">Download my timesheet (PDF)</span>
+              <span class="p-btn alt">Share / send timesheet</span>
+            </div>
+          </div>
         </div>
-        <p class="board-cap">Shifts pulled straight from the roster. Sample data.</p>
+        <p class="board-cap">The staff portal on a phone. Sample data.</p>
       </div>
     </div>
   </section>
@@ -376,10 +396,12 @@ footer p{margin:0 0 6px;max-width:70ch}
   <div class="track" aria-hidden="true"></div>
 
   <section class="block payroll" id="payroll">
-    <div class="wrap split">
-      <div>
-        <h2>What payroll gets</h2>
-        <p>Less chasing, fewer corrections, and every timesheet in the same shape.</p>
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>What payroll gets</h2>
+          <p>Less chasing, fewer corrections, and every timesheet in the same shape.</p>
+        </div>
         <dl class="list">
           <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1b7f4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><dt>One format every time</dt><dd>Every timesheet arrives typed and laid out the same way, so there's nothing to decipher or retype.</dd></div>
           <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1b7f4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><dt>Pay rates applied for you</dt><dd>Rates are set per role, with separate weekday and weekend rates, and you can set exceptions for individual people.</dd></div>
@@ -388,31 +410,27 @@ footer p{margin:0 0 6px;max-width:70ch}
         </dl>
       </div>
 
-      <div>
-        <div class="sheet" role="img" aria-label="Example finished timesheet: four shifts, 36 hours at £18.50 an hour, £666.00, signed">
-          <div class="sheet-top">
-            <div><strong>Timesheet</strong><span>J. Patel, Track Operative</span></div>
-            <div style="text-align:right"><strong class="nw">W/E 13 Dec</strong><span>Week 50</span></div>
-          </div>
-          <div class="scroll">
-            <table>
-              <thead><tr><th>Day</th><th>Site</th><th>Time</th><th class="r">Hrs</th><th class="r">Pay</th></tr></thead>
-              <tbody>
-                <tr><td>Mon</td><td>Reading Depot</td><td>06:00–14:00</td><td class="r">8.0</td><td class="r">£148.00</td></tr>
-                <tr><td>Tue</td><td>Reading Depot</td><td>06:00–14:00</td><td class="r">8.0</td><td class="r">£148.00</td></tr>
-                <tr><td>Wed</td><td>Didcot Parkway</td><td>22:00–08:00</td><td class="r">10.0</td><td class="r">£185.00</td></tr>
-                <tr><td>Thu</td><td>Didcot Parkway</td><td>22:00–08:00</td><td class="r">10.0</td><td class="r">£185.00</td></tr>
-              </tbody>
-              <tfoot><tr><td colspan="3">Weekday rate £18.50/hr</td><td class="r">36.0</td><td class="r">£666.00</td></tr></tfoot>
-            </table>
-          </div>
-          <div class="sheet-sign">
-            <div class="line"><svg width="150" height="36" viewBox="0 0 200 40" aria-hidden="true"><path d="M4 30c10-18 18-24 22-16s-6 18 2 14 14-22 20-18-4 16 4 14 10-10 16-8 4 8 12 6 20-10 40-12" fill="none" stroke="#0b2a4a" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-            <span class="stamp">Signed ✓</span>
-          </div>
+      <div class="sheet-wrap">
+        <div class="ts" role="img" aria-label="Example finished timesheet for Clive Rosemary, rail week 25, week ending 25/09/2026: four shifts, signed">
+          <table>
+            <colgroup><col style="width:12.4%"><col style="width:13.1%"><col style="width:13%"><col style="width:9.3%"><col style="width:9%"><col style="width:13.1%"><col style="width:15%"><col style="width:7.8%"><col style="width:7.3%"></colgroup>
+            <tbody>
+              <tr><td class="logo" colspan="3">DEMO RAIL CO</td><td colspan="6" style="border-width:2px"></td></tr>
+              <tr><td colspan="2"></td><td colspan="3" class="val">Clive Rosemary</td><td class="lab">Rail Week</td><td colspan="3" class="val">25</td></tr>
+              <tr><td colspan="2" class="lab" style="text-align:center">National Insurance number</td><td colspan="3" class="val">QQ123456</td><td class="lab">Week Ending</td><td colspan="3" class="val">25/09/2026</td></tr>
+              <tr class="gap"><td colspan="9"></td></tr>
+            </tbody>
+            <tbody><tr><th>Day</th><th>Duties Undertaken</th><th>Date Worked</th><th>Time On</th><th>Time Off</th><th>Client</th><th>Location</th><th>Hours</th><th>Pay Rate</th></tr></tbody>
+            <tbody class="days">
+              <tr><td>Friday Night</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Saturday</td><td>AP</td><td>19/09/2026</td><td>21:00</td><td>09:00</td><td class="cli">Railway Company</td><td class="loc">Paddington, W2 1HB</td><td>12</td><td>23</td></tr><tr><td>Sunday</td><td>AP</td><td>20/09/2026</td><td>20:00</td><td>06:00</td><td class="cli">Railway Company</td><td class="loc">Slough, SL1 1XW</td><td>10</td><td>23</td></tr><tr><td>Monday</td><td>AP</td><td>21/09/2026</td><td>21:30</td><td>05:30</td><td class="cli">Railway Company</td><td class="loc">Old Oak Common, NW10 6UA</td><td>8</td><td>21</td></tr><tr><td>Tuesday</td><td>AP</td><td>22/09/2026</td><td>21:30</td><td>05:30</td><td class="cli">Railway Company</td><td class="loc">Old Oak Common, NW10 6UA</td><td>8</td><td>21</td></tr><tr><td>Wednesday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Thursday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Friday Day</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+            <tbody class="sig">
+              <tr><td colspan="3"><span class="lab">Staff Signature: <svg width="110" height="44" viewBox="0 0 110 44" aria-hidden="true"><path d="M22 8c-10-2-18 8-16 20 2 9 14 8 22 4M34 6c-2 10-3 20-2 30 8 0 14-1 20-3M58 16v20M58 9v2M66 14l8 22 10-24M94 30c6 0 12-4 10-8-2-5-12 0-10 7 1 6 10 6 14 2" fill="none" stroke="#2b3f9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td colspan="6" class="lab" style="vertical-align:middle">Comments</td></tr>
+            </tbody>
+          </table>
         </div>
-        <p class="sheet-cap">What lands in payroll's inbox. Sample data.</p>
       </div>
+      <p class="sheet-cap">What lands in payroll's inbox: the same timesheet layout you use today, typed and signed. Sample data.</p>
     </div>
   </section>
 
